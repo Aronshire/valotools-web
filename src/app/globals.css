@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --color-valo-bg: #08090B;
+  --color-valo-stage: #040507;
+  --color-valo-panel: #0F1015;
+  --color-valo-surface: #111216;
+  --color-valo-card: #17181D;
+  --color-valo-border: #25262B;
+  --color-valo-border-light: #292B30;
+  --color-valo-accent: #36B7C1;
+  --color-valo-accent-bright: #83D8DE;
+  --color-valo-accent-surface: #142629;
+  --color-valo-accent-border: #235E64;
+  --color-valo-red: #F37179;
+  --color-valo-red-surface: #25191C;
+  --color-valo-red-border: #493034;
+  --color-valo-text: #F4F5F6;
+  --color-valo-muted: #85878D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #08090B;
+    color: #F4F5F6;
+  }
+
+  body {
+    background-color: #08090B;
+    color: #F4F5F6;
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    selection-background-color: rgba(54, 183, 193, 0.28);
+  }
+
+  ::selection {
+    background: rgba(54, 183, 193, 0.28);
+    color: #DBFAFC;
+  }
+}
+
+/* Custom Scrollbar matching Dashboard.xaml ModernScrollBar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4B4D55;
+  border-radius: 5px;
+  border: 2px solid #08090B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36B7C1;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #79D8DF;
+}
+
+/* Tactical subtle background grid */
+.tactical-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(41, 43, 48, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 43, 48, 0.24) 1px, transparent 1px);
+}
+
+@keyframes activitySlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.animate-activity-line {
+  animation: activitySlide 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
