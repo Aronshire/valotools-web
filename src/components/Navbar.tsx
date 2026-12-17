@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Github, Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { GITHUB_REPO_URL } from "@/lib/i18n";
+import { GITHUB_REPO_URL, SUPPORTED_LOCALES } from "@/lib/i18n";
 
 export function ValoToolsLogo({ className = "w-9 h-9" }: { className?: string }) {
   return (
@@ -48,6 +48,11 @@ export function Navbar() {
   const { locale, setLocale, t, release } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const cycleLocale = () => {
+    const idx = SUPPORTED_LOCALES.indexOf(locale);
+    setLocale(SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length]);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-[#1E2127] bg-[#08090B]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -70,7 +75,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           <Link
             href="/#preview"
             className="text-sm font-medium text-[#A8ADB3] transition-colors hover:text-[#F4F5F6]"
@@ -105,30 +110,22 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="hidden items-center gap-3 md:flex">
-          {/* Language Switcher */}
+          {/* 4-Language Switcher matching ValoTools v1.2.8 (TR | EN | DE | RU) */}
           <div className="flex items-center rounded-lg border border-[#292B30] bg-[#111216] p-0.5">
-            <button
-              type="button"
-              onClick={() => setLocale("tr")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
-                locale === "tr"
-                  ? "bg-[#183237] text-[#DBFAFC] shadow-xs"
-                  : "text-[#85878D] hover:text-[#F4F5F6]"
-              }`}
-            >
-              TR
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
-                locale === "en"
-                  ? "bg-[#183237] text-[#DBFAFC] shadow-xs"
-                  : "text-[#85878D] hover:text-[#F4F5F6]"
-              }`}
-            >
-              EN
-            </button>
+            {SUPPORTED_LOCALES.map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setLocale(lang)}
+                className={`cursor-pointer rounded-md px-2 py-1 text-[11px] font-bold uppercase transition-all ${
+                  locale === lang
+                    ? "bg-[#183237] text-[#DBFAFC] shadow-xs"
+                    : "text-[#85878D] hover:text-[#F4F5F6]"
+                }`}
+              >
+                {lang}
+              </button>
+            ))}
           </div>
 
           <a
@@ -154,7 +151,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            onClick={() => setLocale(locale === "tr" ? "en" : "tr")}
+            onClick={cycleLocale}
             className="rounded-lg border border-[#292B30] bg-[#14161A] px-2.5 py-1.5 text-xs font-bold text-[#83D8DE]"
           >
             {locale.toUpperCase()}
@@ -174,6 +171,22 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-[#1E2127] bg-[#0B0D10] px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-4 gap-1.5 pb-2">
+              {SUPPORTED_LOCALES.map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLocale(lang)}
+                  className={`rounded-lg border py-1.5 text-xs font-bold uppercase ${
+                    locale === lang
+                      ? "border-[#36B7C1] bg-[#183237] text-[#DBFAFC]"
+                      : "border-[#292B30] bg-[#14161A] text-[#85878D]"
+                  }`}
+                >
+                  {lang}
+                </button>
+              ))}
+            </div>
             <Link
               href="/#preview"
               onClick={() => setMobileOpen(false)}

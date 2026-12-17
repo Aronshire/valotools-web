@@ -13,8 +13,8 @@ import {
   Lock,
   MessageSquare,
   Radio,
-  RefreshCw,
   ShieldCheck,
+  Sparkles,
   Terminal,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -25,11 +25,11 @@ import { GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "@/lib/i18n";
 
 const FEATURE_ICONS = [
   Crosshair,
+  Sparkles,
   Layers,
   MessageSquare,
   Radio,
   ShieldCheck,
-  RefreshCw,
 ];
 
 const SOURCE_COMMANDS = `git clone https://github.com/Aronshire/ValoTools.git
@@ -118,6 +118,10 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#36B7C1]" />
                   {t.hero.metaSafe}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#36B7C1]" />
+                  {t.hero.metaLangs}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#36B7C1]" />

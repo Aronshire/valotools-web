@@ -2,7 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, FileKey2, GitBranch } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  FileKey2,
+  GitBranch,
+  Terminal,
+  UserCheck,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -49,6 +56,25 @@ export default function CodeSigningPage() {
           </div>
         </section>
 
+        {/* Team Roles */}
+        <section className="mt-6 rounded-2xl border border-[#25262B] bg-[#0F1015] p-6 sm:p-8">
+          <div className="flex items-center gap-3">
+            <UserCheck className="h-5 w-5 text-[#36B7C1]" />
+            <h2 className="font-display text-2xl font-bold tracking-wide text-[#F4F5F6]">
+              {c.rolesTitle}
+            </h2>
+          </div>
+
+          <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#A8ADB3]">
+            {c.rolesItems.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#36B7C1]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Release Procedure & Provenance */}
         <section className="mt-6 rounded-2xl border border-[#25262B] bg-[#0F1015] p-6 sm:p-8">
           <div className="flex items-center gap-3">
@@ -91,6 +117,20 @@ export default function CodeSigningPage() {
 
           <p className="mt-4 text-sm leading-relaxed text-[#A8ADB3]">
             {c.signpathText}
+          </p>
+        </section>
+
+        {/* Local signtool.exe Support */}
+        <section className="mt-6 rounded-2xl border border-[#25262B] bg-[#0F1015] p-6 sm:p-8">
+          <div className="flex items-center gap-3">
+            <Terminal className="h-5 w-5 text-[#36B7C1]" />
+            <h2 className="font-display text-2xl font-bold tracking-wide text-[#F4F5F6]">
+              {c.localSignTitle}
+            </h2>
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-[#A8ADB3]">
+            {c.localSignText}
           </p>
         </section>
 

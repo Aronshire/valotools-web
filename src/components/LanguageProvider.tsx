@@ -5,6 +5,8 @@ import {
   DEFAULT_INSTALLER_URL,
   DEFAULT_VERSION,
   Locale,
+  SUPPORTED_LOCALES,
+  TranslationSchema,
   translations,
 } from "@/lib/i18n";
 
@@ -16,7 +18,7 @@ interface ReleaseInfo {
 interface LanguageContextValue {
   locale: Locale;
   setLocale: (l: Locale) => void;
-  t: (typeof translations)[Locale];
+  t: TranslationSchema;
   release: ReleaseInfo;
 }
 
@@ -39,15 +41,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("valotools_locale");
-      if (saved === "tr" || saved === "en") {
+      const saved = localStorage.getItem("valotools_locale") as Locale | null;
+      if (saved && SUPPORTED_LOCALES.includes(saved)) {
         setLocaleState(saved);
       }
     } catch {
       // ignore storage restrictions
     }
 
-    // Fetch latest release metadata from GitHub Releases (graceful fallback to v1.2.7)
+    // Fetch latest release metadata from GitHub Releases (graceful fallback to DEFAULT_VERSION)
     const controller = new AbortController();
     fetch("https://api.github.com/repos/Aronshire/ValoTools/releases/latest", {
       signal: controller.signal,
@@ -76,7 +78,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .catch(() => {
-        // Keep v1.2.7 fallback
+        // Keep DEFAULT_VERSION fallback
       });
 
     return () => controller.abort();
