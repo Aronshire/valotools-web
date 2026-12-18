@@ -83,6 +83,12 @@ export function Navbar() {
             {t.nav.preview}
           </Link>
           <Link
+            href="/#video"
+            className="text-sm font-medium text-[#A8ADB3] transition-colors hover:text-[#F4F5F6]"
+          >
+            {locale === "tr" ? "Tanıtım" : locale === "de" ? "Trailer" : locale === "ru" ? "Трейлер" : "Trailer"}
+          </Link>
+          <Link
             href="/#features"
             className="text-sm font-medium text-[#A8ADB3] transition-colors hover:text-[#F4F5F6]"
           >
@@ -193,6 +199,13 @@ export function Navbar() {
               className="rounded-lg px-3 py-2 text-sm font-medium text-[#C9D2D5] hover:bg-[#14161A]"
             >
               {t.nav.preview}
+            </Link>
+            <Link
+              href="/#video"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#C9D2D5] hover:bg-[#14161A]"
+            >
+              {locale === "tr" ? "Tanıtım Videosu" : locale === "de" ? "Trailer" : locale === "ru" ? "Трейлер" : "Trailer"}
             </Link>
             <Link
               href="/#features"

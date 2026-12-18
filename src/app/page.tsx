@@ -20,6 +20,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AppPreview } from "@/components/AppPreview";
+import { PromoVideoSection } from "@/components/PromoVideoSection";
 import { useLanguage } from "@/components/LanguageProvider";
 import { GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "@/lib/i18n";
 
@@ -139,6 +140,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* OFFICIAL PROMO VIDEO SECTION */}
+        <PromoVideoSection />
 
         {/* FEATURES SECTION */}
         <section
